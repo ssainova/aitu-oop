@@ -65,6 +65,17 @@ public class Main {
                     System.out.println(name + " took the bag from locker " + emptied.getNumber());
                 } else if (command.equalsIgnoreCase("status")){
                     room.printStatus();
+                } else if (command.equalsIgnoreCase("where")) {
+                    if (words.length < 2) {
+                        System.out.println("Error: usage: where <name>");
+                        continue;
+                    }
+                    String name = words[1];
+                    Locker found = room.findLockerByStudent(name);
+                    System.out.println(name + ": locker " + found.getNumber());
+
+                } else if (command.equalsIgnoreCase("report")) {
+                    room.printReport();
                 } else {
                     System.out.println("Error: unknown command");
                 }
