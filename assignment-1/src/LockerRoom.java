@@ -1,1 +1,1 @@
-﻿public class LockerRoom { }
+public class LockerRoom { }
