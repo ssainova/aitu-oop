@@ -37,6 +37,35 @@ public class Locker {
         if (isFree()) {
             return "Locker " + number + " (" + size + " l): free";
         }
-        return "Locker " + number + " (" + size + " l): occupied";
+        return "Locker " + number + " (" + size + " l): " + owner.getName() + ", bag " + owner.getBagSize() + " l";
+    }
+
+    public void put(Student student){
+        if (student == null){
+            throw new IllegalArgumentException("Error: student cannot be null");
+        }
+        if (!isFree()){
+            throw new IllegalArgumentException("Error: locker " + number + " is already occupied");
+        }
+        if (student.getBagSize() > size){
+            throw new IllegalArgumentException("Error: bag is too big for locker " + number);
+        }
+        this.owner = student;
+    }
+
+    public Student take(){
+        if (isFree()){
+            throw new IllegalArgumentException("Error: locker " + number + " is already free");
+        }
+        Student previousOwner = this.owner;
+        this.owner = null;
+        return previousOwner;
+    }
+
+    public int getEmptySpace(){
+        if (isFree()){
+            return size;
+        }
+        return size - owner.getBagSize();
     }
 }
